@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 264" width="880" height="264" role="img" aria-labelledby="t d">
+  <title id="t">Cold Vanguard: Azura</title>
+  <desc id="d">Cold Vanguard: Azura, a space tower defense game with third-person action, in open beta.</desc>
+  <defs>
+    <style>
+      text { font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace; }
+      .tag   { font-size: 11px; letter-spacing: 3px; fill: #5fc7dc; }
+      .h1    { font-size: 24px; font-weight: 700; letter-spacing: 3px; fill: #d8ffff; }
+      .h2    { font-size: 15px; font-weight: 700; letter-spacing: 2px; fill: #d8ffff; }
+      .sub   { font-size: 13px; letter-spacing: 2px; fill: #7ff0ff; }
+      .t     { font-size: 14px; letter-spacing: .5px; fill: #d8ffff; }
+      .tdim  { font-size: 13px; letter-spacing: .5px; fill: #5fc7dc; }
+      .s     { font-size: 11px; letter-spacing: 2px; fill: #5fc7dc; }
+      .year  { font-size: 15px; font-weight: 700; letter-spacing: 2px; fill: #7ff0ff; }
+      .chipc { font-size: 13px; letter-spacing: .5px; fill: #d8ffff; }
+      .chipu { font-size: 13px; letter-spacing: .5px; fill: #7ff0ff; }
+      .chipp { font-size: 13px; letter-spacing: .5px; fill: #5fc7dc; }
+      .chipg { font-size: 13px; letter-spacing: .5px; fill: #d8ffff; }
+      .num   { font-size: 26px; font-weight: 700; fill: #7ff0ff; fill-opacity: .9; }
+
+      .sweep { animation: sweep 9s linear infinite; }
+      @keyframes sweep { 0% { transform: translateX(-140px); } 60%,100% { transform: translateX(920px); } }
+      .blink { animation: blink 1.2s steps(2, jump-none) infinite; }
+      @keyframes blink { 0% { opacity: 1; } 100% { opacity: .15; } }
+      .pulse { animation: pulse 2.4s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+      .flow  { stroke-dasharray: 4 10; animation: flow 1.6s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -14; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .sweep, .blink, .pulse, .flow { animation: none !important; }
+        .sweep { display: none; }
+      }
+    </style>
+    <linearGradient id="sweepGrad" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#7ff0ff" stop-opacity="0"/>
+      <stop offset=".85" stop-color="#7ff0ff" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#d8ffff" stop-opacity=".45"/>
+    </linearGradient>
+    <radialGradient id="vig" cx=".3" cy=".3" r=".9">
+      <stop offset="0" stop-color="#1b2838" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#0a1017" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V22" fill="none" stroke="#7ff0ff" stroke-opacity=".05"/>
+    </pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000" fill-opacity=".18"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="frame"><path d="M24,6 H856 L874,24 V240 L856,258 H24 L6,240 V24 Z"/></clipPath>
+  </defs>
+
+  <path d="M24,6 H856 L874,24 V240 L856,258 H24 L6,240 V24 Z" fill="#0a1017"/>
+  <g clip-path="url(#frame)">
+    <rect width="880" height="264" fill="url(#vig)"/>
+    <rect width="880" height="264" fill="url(#grid)"/>
+    <rect width="880" height="264" fill="url(#scan)"/>
+    <g class="sweep"><rect x="0" y="0" width="140" height="264" fill="url(#sweepGrad)"/></g>
+  </g>
+
+  <path d="M24,6 H856 L874,24 V240 L856,258 H24 L6,240 V24 Z" fill="none" stroke="#7ff0ff" stroke-opacity=".55" stroke-width="1.5"/>
+  <path d="M28,14 H852 L866,28 V236 L852,250 H28 L14,236 V28 Z" fill="none" stroke="#7ff0ff" stroke-opacity=".14"/>
+  <g stroke="#d8ffff" stroke-width="2" fill="none" filter="url(#glow)">
+    <path d="M6,34 V24 L24,6 H34"/>
+    <path d="M846,258 H856 L874,240 V230"/>
+  </g>
+
+  <circle cx="52" cy="42" r="3" fill="#7ff0ff" class="blink"/>
+  <text x="64" y="46" class="tag">SHOWCASE // PROJECT</text>
+  <text x="832" y="46" class="tag" text-anchor="end">OPEN BETA · V0.31</text>
+  <g stroke="#7ff0ff" stroke-opacity=".5"><line x1="48" y1="58" x2="832" y2="58"/><line x1="48.0" y1="58" x2="48.0" y2="64"/><line x1="70.5" y1="58" x2="70.5" y2="61"/><line x1="93.0" y1="58" x2="93.0" y2="61"/><line x1="115.5" y1="58" x2="115.5" y2="61"/><line x1="138.0" y1="58" x2="138.0" y2="61"/><line x1="160.5" y1="58" x2="160.5" y2="64"/><line x1="183.0" y1="58" x2="183.0" y2="61"/><line x1="205.5" y1="58" x2="205.5" y2="61"/><line x1="228.0" y1="58" x2="228.0" y2="61"/><line x1="250.5" y1="58" x2="250.5" y2="61"/><line x1="273.0" y1="58" x2="273.0" y2="64"/><line x1="295.5" y1="58" x2="295.5" y2="61"/><line x1="318.0" y1="58" x2="318.0" y2="61"/><line x1="340.5" y1="58" x2="340.5" y2="61"/><line x1="363.0" y1="58" x2="363.0" y2="61"/><line x1="385.5" y1="58" x2="385.5" y2="64"/><line x1="408.0" y1="58" x2="408.0" y2="61"/><line x1="430.5" y1="58" x2="430.5" y2="61"/><line x1="453.0" y1="58" x2="453.0" y2="61"/><line x1="475.5" y1="58" x2="475.5" y2="61"/><line x1="498.0" y1="58" x2="498.0" y2="64"/><line x1="520.5" y1="58" x2="520.5" y2="61"/><line x1="543.0" y1="58" x2="543.0" y2="61"/><line x1="565.5" y1="58" x2="565.5" y2="61"/><line x1="588.0" y1="58" x2="588.0" y2="61"/><line x1="610.5" y1="58" x2="610.5" y2="64"/><line x1="633.0" y1="58" x2="633.0" y2="61"/><line x1="655.5" y1="58" x2="655.5" y2="61"/><line x1="678.0" y1="58" x2="678.0" y2="61"/><line x1="700.5" y1="58" x2="700.5" y2="61"/><line x1="723.0" y1="58" x2="723.0" y2="64"/><line x1="745.5" y1="58" x2="745.5" y2="61"/><line x1="768.0" y1="58" x2="768.0" y2="61"/><line x1="790.5" y1="58" x2="790.5" y2="61"/><line x1="813.0" y1="58" x2="813.0" y2="61"/></g>
+
+  <text x="48" y="92" class="sub" style="letter-spacing:8px;font-size:15px">COLD VANGUARD</text>
+<g filter="url(#glow)"><text x="46" y="158" style="font-size:78px;font-weight:700;letter-spacing:16px;fill:#d8ffff">AZURA</text></g>
+<text x="48" y="192" class="sub">SPACE TOWER DEFENSE WITH THIRD-PERSON ACTION</text>
+<text x="48" y="214" class="tdim">IN THE BROWSER · PC AND MOBILE · PT/EN</text>
+<path d="M600,82 H816 L832,98 V244 H616 L600,228 Z" fill="#10161f" fill-opacity=".88" stroke="#7ff0ff" stroke-opacity=".6"/>
+<text x="618" y="108" class="s">GAME MODES</text>
+<line x1="618" y1="116" x2="814" y2="116" stroke="#2e6f86" stroke-opacity=".6" stroke-dasharray="2 4"/>
+<text x="618" y="134" class="t">▸ SURVIVAL</text>
+    <text x="618" y="159" class="t">▸ ROGUELIKE</text>
+    <text x="618" y="184" class="t">▸ DAILY CHALLENGE</text>
+    <text x="618" y="209" class="t">▸ CAMPAIGN · TESTING</text>
+<text x="618" y="232" class="h2 pulse" style="font-size:13px">● OPEN BETA</text>
+
+</svg>

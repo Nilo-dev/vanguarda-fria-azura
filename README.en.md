@@ -18,17 +18,21 @@ It is a tower defense game with third-person action, in the browser (PC and mobi
 
 ## In action
 
-**From the menu to the landing**
+**From the opening to the landing**
 
-![From the menu to the capsule launch and the arrival on the moon](docs/media/menu-lancamento.gif)
+![Opening, mission map and the capsule arriving on the moon](docs/media/menu-lancamento.gif)
 
 **Preparation, building and combat**
 
-![Preparation, build mode and the first wave](docs/media/partida.gif)
+![Building a mortar and flamethrowers, then fighting the hordes](docs/media/partida.gif)
 
-**End of a wave and choosing an upgrade**
+**Minibosses**
 
-![Wave complete screen and choosing an upgrade for the rest of the run](docs/media/melhoria.gif)
+![Cutscene introducing a cocoon-laying miniboss, and the fight against it](docs/media/miniboss.gif)
+
+**Characters and ultimates**
+
+![Jax's Air Strike, Dorn's Salvo-4 and Brigid's drones](docs/media/ultimates.gif)
 
 ## Screenshots
 
@@ -36,24 +40,44 @@ It is a tower defense game with third-person action, in the browser (PC and mobi
 
 | | |
 |---|---|
-| ![Menu with the permanent upgrades shop](docs/screenshots/01-menu-melhorias.jpg) | ![Destination selection in the Azura system](docs/screenshots/02-destino.jpg) |
-| ![A run in progress, with HUD, structures and weapons](docs/screenshots/03-partida.jpg) | ![Wave complete: choosing an upgrade](docs/screenshots/04-onda-concluida.jpg) |
+| ![Character, mode and map selection](docs/screenshots/04-personagens.jpg) | ![Map with the 10 Campaign missions](docs/screenshots/02-destino.jpg) |
+| ![Combat with towers from several categories and the HUD](docs/screenshots/03-partida.jpg) | ![A miniboss being introduced](docs/screenshots/05-miniboss.jpg) |
 
 ## How it plays
 
-- **Hero:** moves, aims and shoots. Five weapons: SMG, scatter gun, rifle, sniper and grenade launcher.
-- **Defenses:** eleven structures, from turrets, cannon, tesla and Gauss to mortar, mine, cryo tower, healing post, scrap extractor and walls.
-- **Enemies:** swarms, spitters, brutes, hunters that flank, rams that break walls, bosses and hordes. Drones warn you which side each group comes from before the wave.
-- **Weather events:** meteors, lightning and tornadoes change the battlefield.
-- **Progression:** each run earns credits for permanent upgrades and new equipment. There is also a bestiary with each enemy's stats and tips.
-- **Modes:** Survival (endless, with upgrades), Roguelike, Daily Challenge (the same for everyone each day) and Campaign (in testing, with lane-and-terrain maps).
-- **Controls:** WASD moves, the mouse aims and shoots, right click sells, SPACE starts the wave and P or ESC pauses. On mobile, on-screen sticks.
+- **Characters:** four, each with four weapons, an ultimate and their own profile. Jax is the all-round soldier, Vesper the precision shooter, Brigid the engineer who strengthens towers and Dorn the heavy weapons specialist.
+- **Defenses:** 27 structures in five categories: kinetic, piercing, explosive, plasma and support. They range from turrets, Gauss and mortar to flamethrower, tesla, cryo tower, repair drones and walls.
+- **Enemies:** swarms, spitters, flyers, shield-bearers, hunters that flank and rams that break walls, plus hordes and bosses. Five minibosses have their own mechanics, such as one that is invulnerable while its cocoons exist. Drones warn you which side each group comes from before the wave.
+- **Weather events:** six, all of which change the battlefield: meteors, lightning, tornadoes, sandstorms, polar wind and acid rain.
+- **Campaign:** 10 missions on maps with terrain and set routes, with miniboss cutscenes, lore logs to find and a final boss. It can be played from start to finish, but the mode is still labeled "in testing" because its balance keeps changing.
+- **Other modes:** Survival (endless, with permanent upgrades), Roguelike (from scratch every run) and Daily Challenge (the same for everyone each day).
+- **Progression:** runs earn credits for characters, equipment and upgrades. The bestiary has each enemy's stats and tips, and hints at the next threat. You can also save a run and continue later.
+- **Feedback:** bugs, ideas and messages can be sent from inside the game, with a code to follow up on the reply.
+
+**PC controls**
+
+| Action | Key |
+|---|---|
+| Move | WASD |
+| Aim and shoot | Mouse |
+| Switch weapon | 1, 2, 3 and Q |
+| Ultimate | E |
+| Toggle fight and build | B |
+| Pick a structure | 1 to 5 for the category, then the item number |
+| Sell | X or right click |
+| Auto-fire | F |
+| Start the wave | Space |
+| Pause | P or Esc |
+
+Action keys can be remapped in the options. On mobile, the controls are on-screen sticks.
 
 ## Tech
 
-`TypeScript` · `Vite` · `Canvas 2D` · `Vitest` · `PWA` · `PT/EN`
+`TypeScript` · `Vite` · `Canvas 2D` · `Vitest` · `PWA` · `Cloudflare Workers` · `D1` · `PT/EN`
 
 No game engine and no rendering libraries: the game is drawn straight to Canvas 2D, with a custom holographic HUD.
+
+Feedback goes through an API on Cloudflare Workers with a D1 database. It is a separate layer: the game runs in the browser and does not depend on it.
 
 ## Decisions worth highlighting
 
@@ -67,17 +91,26 @@ No game engine and no rendering libraries: the game is drawn straight to Canvas 
 
 I code with AI every day (Claude Code). I define what the game is, its rules and its architecture, review every change, test by playing and approve what goes live, with automated tests along the way. AI speeds up the writing; the decisions and the responsibility are mine.
 
+Larger changes go through a GitHub Actions pipeline with three separate agents:
+
+1. **Tests first.** One agent reads the issue and writes only the tests, which must fail for the right reason. I review those tests before moving on.
+2. **Implementation.** Another agent writes the code until the tests pass. If it changes any test, the run fails.
+3. **Review.** A third agent reviews the PR without the implementer's context. It only comments and has no permission to write code.
+
+At the end I play, judge what no test can measure and decide on the merge. Deployment is automatic on every merge.
+
 ## Next steps
 
 No dates, only direction:
 
-- A campaign with lane-and-terrain maps, and milestones to advance between planets.
-- New destinations in the Azura system, such as Ignis and Caligo.
+- Campaign balance, to take the mode out of testing.
+- An endgame for those who finish the Campaign.
+- New destinations in the Azura system, such as Ignis, Caligo, Cryos and Nox Aeterna.
 - More optimization for phones and large hordes.
 
 ## Status and code
 
-The game is in **open beta**, version 0.31. Feedback is very welcome, from bugs to balance.
+The game is in **open beta**, version 0.93. Feedback is very welcome, from bugs to balance.
 
 The code is private and all rights to the game, its art and this material are reserved. The screenshots and GIFs in this repository come from the game itself.
 
